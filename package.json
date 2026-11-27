@@ -1,0 +1,14 @@
+{
+  "name": "priceproof-black-friday-2026",
+  "version": "1.0.0",
+  "description": "PRICEPROOF — Black Friday 2026 Verified Deal Radar with cross-store comparison, honest verdict signals, and local watchlist.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node main.ts",
+    "check": "node --check app/deals.js && node --check app/app.js"
+  }
+}

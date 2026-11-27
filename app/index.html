@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRICEPROOF — Black Friday 2026 Verified Deal Radar</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand-block">
+        <div class="brand-kicker">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>BLACK FRIDAY 2026 · VERIFIED RETAIL INTELLIGENCE</span>
+        </div>
+        <h1 class="brand-title">PRICEPROOF <span class="brand-sub">Deal Radar</span></h1>
+        <p class="brand-desc">
+          Cross-store audited Black Friday 2026 pricing checked <strong>2026-11-27T11:55Z</strong> against real 90-day street baselines—no inflated MSRP illusions.
+        </p>
+      </div>
+      <div class="masthead-actions">
+        <button id="compare-open-btn" class="btn btn-ghost" type="button" hidden>
+          Show Compare
+        </button>
+        <button id="watchlist-toggle" class="btn btn-secondary" type="button" aria-pressed="false">
+          <span class="btn-icon" aria-hidden="true">&#9733;</span>
+          <span>Watchlist</span>
+          <span id="watchlist-count" class="count-pill">0</span>
+        </button>
+        <button id="export-csv" class="btn btn-primary" type="button">
+          Export CSV
+        </button>
+      </div>
+    </div>
+
+    <div class="container kpi-strip" id="kpi-strip" aria-label="Verified Deal Summary">
+      <div class="kpi-card">
+        <span class="kpi-label">Verified Listings</span>
+        <strong class="kpi-value" id="kpi-total">20</strong>
+        <span class="kpi-meta">12 flagship products · 5 stores</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">All-Time Lows</span>
+        <strong class="kpi-value kpi-emerald" id="kpi-lows">10</strong>
+        <span class="kpi-meta">Beats 2026 tracked floor</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Top % Markdown</span>
+        <strong class="kpi-value" id="kpi-max-pct">57%</strong>
+        <span class="kpi-meta">Sony WH-1000XM5 @ Best Buy</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Biggest Dollar Cut</span>
+        <strong class="kpi-value" id="kpi-max-save">$1,400</strong>
+        <span class="kpi-meta">LG 65&quot; G6 OLED @ Best Buy</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-shell">
+    <section id="compare-section" class="compare-panel" aria-label="Cross-Store Price Comparison">
+      <div class="compare-header">
+        <div>
+          <span class="section-eyebrow">CROSS-STORE COMPARISON</span>
+          <h2 id="compare-title" class="compare-title">Sony WH-1000XM5 Wireless ANC Headphones</h2>
+          <p id="compare-note" class="compare-note"></p>
+        </div>
+        <div class="compare-controls">
+          <label class="sr-only" for="compare-select">Choose product to compare</label>
+          <select id="compare-select" class="select-input"></select>
+          <button id="compare-close" class="btn btn-ghost" type="button">Hide Compare</button>
+        </div>
+      </div>
+      <div id="compare-grid" class="compare-grid"></div>
+    </section>
+
+    <section class="controls-panel" aria-label="Filter and Sort Deals">
+      <div class="controls-top">
+        <div class="search-wrap">
+          <label class="sr-only" for="search-input">Search deals</label>
+          <input
+            id="search-input"
+            class="search-input"
+            type="search"
+            placeholder="Search product, store, or source (e.g. OLED, Mashable, AirPods)..."
+            autocomplete="off"
+          >
+        </div>
+        <div class="select-group">
+          <label class="control-label" for="store-select">Store</label>
+          <select id="store-select" class="select-input"></select>
+        </div>
+        <div class="select-group">
+          <label class="control-label" for="verdict-select">Verdict</label>
+          <select id="verdict-select" class="select-input">
+            <option value="all">All Verdicts</option>
+            <option value="low">All-Time Low</option>
+            <option value="strong">Strong Deal</option>
+            <option value="routine">Routine Sale</option>
+            <option value="inflated">Inflated MSRP Check</option>
+          </select>
+        </div>
+        <div class="select-group">
+          <label class="control-label" for="sort-select">Sort By</label>
+          <select id="sort-select" class="select-input">
+            <option value="score">Deal Score</option>
+            <option value="savings">Biggest Savings $</option>
+            <option value="pct">Highest % Off</option>
+            <option value="price">Lowest Price</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="controls-bottom">
+        <div id="category-pills" class="pill-row" role="tablist" aria-label="Categories"></div>
+        <div class="slider-wrap">
+          <label class="control-label" for="min-discount">
+            Min Discount: <strong id="min-discount-val">0%</strong>
+          </label>
+          <input id="min-discount" type="range" min="0" max="55" step="5" value="0">
+          <button id="reset-filters" class="btn btn-ghost btn-sm" type="button">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="verdict-legend" aria-label="Deal Verdict Methodology">
+      <div class="legend-item">
+        <span class="verdict-badge verdict-low">All-Time Low</span>
+        <span>Matches or beats lowest 2026 price</span>
+      </div>
+      <div class="legend-item">
+        <span class="verdict-badge verdict-strong">Strong Deal</span>
+        <span>Deep cut below 90-day street average</span>
+      </div>
+      <div class="legend-item">
+        <span class="verdict-badge verdict-routine">Routine Sale</span>
+        <span>Modest discount or bundle-only value</span>
+      </div>
+      <div class="legend-item">
+        <span class="verdict-badge verdict-inflated">Inflated MSRP Check</span>
+        <span>Flagged when list price exaggerates savings</span>
+      </div>
+    </section>
+
+    <div class="results-bar">
+      <p id="results-summary" class="results-summary"></p>
+      <div class="results-right">
+        <div class="preset-row" aria-label="Quick view presets">
+          <button type="button" class="preset-chip" data-preset="lows">All-Time Lows</button>
+          <button type="button" class="preset-chip" data-preset="deep">40%+ Off</button>
+          <button type="button" class="preset-chip" data-preset="xm5">Compare XM5</button>
+        </div>
+        <div id="active-filters" class="active-filters"></div>
+      </div>
+    </div>
+
+    <div id="status-toast" class="status-toast" role="status" aria-live="polite" hidden></div>
+
+    <section id="deals-grid" class="deals-grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>PRICEPROOF</strong> · All prices &amp; discount percentages calculated locally from audited Black Friday 2026 snapshots (<code>2026-11-27T11:55Z</code>).
+      </p>
+      <p class="footer-sources">
+        Sources cited: Mashable, Lifehacker, TechRadar, Forbes, Tom&apos;s Guide, Beebom, IGN, T3, Benzinga, PlayStation Blog.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
